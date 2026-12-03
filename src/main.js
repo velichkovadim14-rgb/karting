@@ -354,8 +354,11 @@ const SCREENS_AFTER = {
       audio.setVolumes(settings.sfx, settings.music);
       saveSettings();
     }));
-    $('#reset-records').addEventListener('click', () => {
-      if (!confirm('Reset all best times and trophies?')) return;
+    $('#reset-records').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      if (!btn.dataset.armed) { btn.dataset.armed = '1'; btn.textContent = 'Tap again to confirm'; audio.play('click'); return; }
+      btn.textContent = 'Records cleared';
+      btn.disabled = true;
       for (const k of Object.keys(records)) delete records[k];
       for (const k of Object.keys(trophies)) delete trophies[k];
       store.set('records', records); store.set('trophies', trophies);
